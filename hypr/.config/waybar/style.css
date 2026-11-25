@@ -22,6 +22,21 @@ tooltip { background: @base; border: 1px solid @accent; }
   font-weight: bold;
   letter-spacing: 2px;
 }
+/* orchestrator + listener state (magi-agent status --waybar) */
+#custom-magi-agent {
+  padding: 0 10px;
+  color: @dim;
+  background: alpha(@surface0, 0.55);
+  border-right: 1px solid alpha(@accent, 0.35);
+  font-weight: bold;
+  letter-spacing: 1px;
+}
+#custom-magi-agent.idle   { color: @c1; }
+#custom-magi-agent.busy   { color: @accent2; border-bottom: 2px solid @accent2; }
+#custom-magi-agent.asking { color: @base; background: @warn; }
+#custom-magi-agent.warn   { color: @warn; }
+#custom-magi-agent.setup  { color: @accent; border-bottom: 2px dashed @accent; }
+#custom-magi-agent.off    { color: alpha(@dim, 0.6); }
 #workspaces button {
   padding: 0 10px;
   color: @dim;
@@ -43,7 +58,7 @@ tooltip { background: @base; border: 1px solid @accent; }
 #window { padding: 0 14px; color: @dim; }
 #clock { padding: 0 16px; color: @accent2; font-weight: bold; letter-spacing: 1px; }
 
-#network, #bluetooth, #pulseaudio, #backlight, #battery, #tray {
+#network, #bluetooth, #pulseaudio, #backlight, #battery, #custom-voice, #tray {
   padding: 0 11px;
   background: transparent;
   border-left: 1px solid alpha(@accent, 0.35);
@@ -55,6 +70,9 @@ tooltip { background: @base; border: 1px solid @accent; }
 #battery    { color: @good; }
 #battery.warning  { color: @warn; }
 #battery.critical { color: @base; background: @bad; }
+#custom-voice { color: @dim; }
+#custom-voice.armed { color: @accent2; }
+#custom-voice.listening { color: @warn; font-weight: bold; }
 #tray { padding-right: 10px; }
 
 /* tray menus (nm-applet, blueman): the EVA GTK theme styles them, but the

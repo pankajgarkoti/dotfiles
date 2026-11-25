@@ -5,7 +5,7 @@
   "spacing": 0,
   "modules-left": [
     "custom/magi",
-    "hyprland/workspaces",
+    "ext/workspaces",
     "hyprland/submap",
     "hyprland/window"
   ],
@@ -18,11 +18,13 @@
     "pulseaudio",
     "backlight",
     "battery",
+    "custom/voice",
     "tray"
   ],
-  "hyprland/workspaces": {
-    "format": "{id}",
-    "on-click": "activate"
+  "ext/workspaces": {
+    "format": "{name}",
+    "on-click": "activate",
+    "sort-by-id": true
   },
   "hyprland/window": {
     "max-length": 60,
@@ -59,11 +61,6 @@
     "format": "󰃠 {percent}%"
   },
   "battery": {
-    "bat": "BAT0",
-    "adapter": "AC",
-    "interval": 30,
-    "on-click": "eva-power",
-    "tooltip-format": "{capacity}% · {timeTo} · click: power mode",
     "states": {
       "warning": 25,
       "critical": 12
@@ -99,5 +96,12 @@
     "tooltip-format": "MAGI CONTROL · left-click: open panel · right-click: NERV / UNIT-01",
     "on-click": "magi",
     "on-click-right": "eva-theme toggle"
+  },
+  "custom/voice": {
+    "exec": "/home/pankajgarkoti/.local/bin/waybar-voice",
+    "return-type": "json",
+    "interval": 1,
+    "on-click": "/home/pankajgarkoti/.local/bin/hud-voice toggle",
+    "on-click-right": "/home/pankajgarkoti/.local/bin/hud-voice off"
   }
 }
