@@ -36,6 +36,8 @@ hl.on("hyprland.start", function()
     -- eva-wifi stays resident (hidden) so SUPER+SHIFT+W / the bar open it in ~100 ms
     hl.exec_cmd("eva-wifi --daemon")
     hl.exec_cmd("wl-paste --watch cliphist store")
+    -- Prefer the most recently connected external audio device (USB/Bluetooth)
+    hl.exec_cmd(HOME .. "/.local/bin/audio-autoswitch")
     -- MAGI control centre and overview stay resident (hidden) so they open instantly
     hl.exec_cmd("magi --daemon")
     hl.exec_cmd("magi-overview --daemon")
@@ -90,10 +92,21 @@ hl.config({
     input = {
         kb_layout = "us",
         follow_mouse = 1,
-        sensitivity = 0,
+        sensitivity = 0.6,
+        accel_profile = "adaptive",
         touchpad = { natural_scroll = true },
     },
 })
+
+-- Mouse wheels ship inverted on this machine (scrollFactor -1). Flip every
+-- pointer to conventional direction; the touchpad keeps its natural scroll.
+for _, name in ipairs({
+    "logitech-wireless-mouse-mx-master-2s-1",
+    "synaptics-tm3471-010",
+    "tpps/2-ibm-trackpoint",
+}) do
+    hl.device({ name = name, scroll_factor = 1 })
+end
 
 -- Motion: quick and snappy; the border colours rotate forever
 hl.curve("snappy", { type = "bezier", points = { {0.2, 0.9}, {0.1, 1.0} } })
@@ -119,6 +132,7 @@ hl.bind(mod .. " + P",      hl.dsp.window.pseudo())
 hl.bind(mod .. " + S",      hl.dsp.layout("togglesplit"))
 hl.bind(mod .. " + Escape", hl.dsp.exec_cmd("systemctl suspend"))  -- hypridle locks before sleep
 hl.bind(mod .. " + L",      hl.dsp.exec_cmd("loginctl lock-session"))  -- lock only, stays awake
+hl.bind(mod .. " + SHIFT + M", hl.dsp.exec_cmd("hud-voice toggle"))      -- voice: master arm/disarm (fingerprint-gated)
 hl.bind(mod .. " + SHIFT + E", hl.dsp.exit())
 
 -- Focus with hjkl and arrows; move windows with SHIFT
